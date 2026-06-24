@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CriaSite - Sites a partir de R$120</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ===== RESET E BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0f0a1a 0%, #1a1033 100%);
+            color: #f0f0f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0 20px;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo i {
+            font-size: 30px;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #b0b8d1;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: 0.3s;
+            position: relative;
+            padding: 4px 0;
+            cursor: pointer;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #8b5cf6;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #c084fc;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            color: #fff !important;
+            padding: 8px 20px !important;
+            border-radius: 40px;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(139, 92, 246, 0.5);
+            color: #fff !important;
+        }
+
+        /* ===== PÁGINAS (SPA) ===== */
+        .page {
+            display: none;
+            animation: fadeUp 0.5s ease forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== COMPONENTES GLOBAIS ===== */
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .section-title span {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #b0b8d1;
+            font-size: 18px;
+            margin-bottom: 48px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(139, 92, 246, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #f0f0f5;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-outline:hover {
+            border-color: #8b5cf6;
+            color: #c084fc;
+            transform: scale(1.05);
+        }
+
+        /* ===== PÁGINA INÍCIO ===== */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            padding: 20px 0 40px;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .hero-text h1 span {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: #b0b8d1;
+            max-width: 480px;
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.15);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #c084fc;
+            margin-bottom: 20px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 20px;
+        }
+
+        .hero-stats div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-stats .number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #c084fc;
+        }
+
+        .hero-stats .label {
+            font-size: 14px;
+            color: #8892b0;
+        }
+
+        .hero-image {
+            background: radial-gradient(circle at 30% 40%, #2a1a40, #14102a);
+            border-radius: 40px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 280px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image i {
+            font-size: 120px;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0.8;
+        }
+
+        .floating-badge {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            padding: 12px 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #f0f0f5;
+        }
+
+        .floating-badge i {
+            font-size: 18px;
+            -webkit-text-fill-color: #8b5cf6;
+        }
+
+        .badge-1 {
+            top: 20px;
+            right: 20px;
+        }
+        .badge-2 {
+            bottom: 30px;
+            left: 20px;
+        }
+
+        /* Depoimentos */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-top: 30px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 24px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .testimonial-card .stars {
+            color: #fbbf24;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        .testimonial-card p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #c8d0e0;
+        }
+
+        .testimonial-card .author {
+            margin-top: 12px;
+            font-weight: 600;
+            color: #f0f0f5;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .testimonial-card .author i {
+            background: #2a1a40;
+            padding: 8px;
+            border-radius: 50%;
+            font-size: 16px;
+            color: #8b5cf6;
+        }
+
+        /* ===== PÁGINA PLANOS ===== */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .plan-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 32px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(139, 92, 246, 0.3);
+            box-shadow: 0 16px 50px rgba(0, 0, 0, 0.4);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .plan-card.popular {
+            border-color: #8b5cf6;
+            background: rgba(139, 92, 246, 0.06);
+        }
+
+        .plan-card.popular::before {
+            content: "MAIS POPULAR";
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 40px;
+            letter-spacing: 1px;
+        }
+
+        .plan-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .plan-name i {
+            color: #8b5cf6;
+            font-size: 24px;
+        }
+
+        .plan-price {
+            font-size: 42px;
+            font-weight: 800;
+            margin: 12px 0 6px;
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+
+        .plan-price small {
+            font-size: 18px;
+            font-weight: 500;
+            color: #b0b8d1;
+        }
+
+        .plan-desc {
+            color: #b0b8d1;
+            font-size: 14px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 16px;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 28px;
+            flex: 1;
+        }
+
+        .plan-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            font-size: 14px;
+            color: #d0d8e8;
+        }
+
+        .plan-features li i {
+            color: #8b5cf6;
+            font-size: 16px;
+            width: 20px;
+        }
+
+        .plan-btn {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: #f0f0f5;
+            padding: 14px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+            width: 100%;
+        }
+
+        .plan-btn:hover {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .plan-card.popular .plan-btn {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            border-color: transparent;
+            color: #fff;
+        }
+
+        .plan-card.popular .plan-btn:hover {
+            box-shadow: 0 8px 30px rgba(139, 92, 246, 0.5);
+            transform: scale(1.02);
+        }
+
+        /* ===== PÁGINA PORTFÓLIO ===== */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .portfolio-item {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: 0.3s;
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.02);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .portfolio-item .thumb {
+            height: 180px;
+            background: radial-gradient(circle at 30% 40%, #2a1a40, #14102a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #8b5cf6;
+        }
+
+        .portfolio-item .info {
+            padding: 20px;
+        }
+
+        .portfolio-item .info h4 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .portfolio-item .info p {
+            font-size: 14px;
+            color: #8892b0;
+        }
+
+        .portfolio-item .info .tag {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.15);
+            color: #c084fc;
+            font-size: 11px;
+            padding: 2px 12px;
+            border-radius: 20px;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        /* ===== PÁGINA SOBRE ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: #b0b8d1;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .about-values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .about-values .value {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .about-values .value i {
+            font-size: 28px;
+            color: #8b5cf6;
+            margin-bottom: 6px;
+        }
+
+        .about-values .value h5 {
+            font-size: 14px;
+        }
+
+        .about-image {
+            background: radial-gradient(circle at 30% 40%, #2a1a40, #14102a);
+            border-radius: 40px;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .about-image i {
+            font-size: 100px;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0.7;
+        }
+
+        /* ===== PÁGINA CONTATO ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-info .item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 16px 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-info .item i {
+            font-size: 24px;
+            color: #8b5cf6;
+            width: 36px;
+        }
+
+        .contact-info .item div h4 {
+            font-size: 16px;
+        }
+
+        .contact-info .item div p {
+            color: #8892b0;
+            font-size: 14px;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 32px;
+            padding: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .contact-form label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #b0b8d1;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(0, 0, 0, 0.3);
+            color: #f0f0f5;
+            font-size: 16px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* ===== CTA BANNER ===== */
+        .cta-banner {
+            background: linear-gradient(135deg, #1a1033, #2a1a40);
+            border-radius: 40px;
+            padding: 48px 32px;
+            text-align: center;
+            border: 1px solid rgba(139, 92, 246, 0.15);
+            margin: 40px 0 20px;
+        }
+
+        .cta-banner h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .cta-banner h2 span {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta-banner p {
+            color: #b0b8d1;
+            font-size: 18px;
+            margin-bottom: 24px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 24px 0 16px;
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            color: #8892b0;
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: #b0b8d1;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer a:hover {
+            color: #8b5cf6;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 16px;
+            font-size: 18px;
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-text p {
+                margin: 0 auto 20px;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .hero-image {
+                min-height: 200px;
+            }
+            .hero-image i {
+                font-size: 80px;
+            }
+            .badge-1,
+            .badge-2 {
+                display: none;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-links {
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .hero-text h1 {
+                font-size: 32px;
+            }
+            .plans-grid {
+                grid-template-columns: 1fr;
+            }
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-values {
+                grid-template-columns: 1fr;
+            }
+            .cta-banner h2 {
+                font-size: 24px;
+            }
+            .btn-primary,
+            .btn-outline {
+                width: 100%;
+                justify-content: center;
+            }
+            .footer {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== NAVBAR ===== -->
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>CriaSite</span>
+            </div>
+            <div class="nav-links">
+                <a class="active" data-page="home">Início</a>
+                <a data-page="planos">Planos</a>
+                <a data-page="portfolio">Portfólio</a>
+                <a data-page="sobre">Sobre</a>
+                <a data-page="contato">Contato</a>
+                <a data-page="planos" class="nav-cta"><i class="fas fa-rocket"></i> Começar</a>
+            </div>
+        </nav>
+
+        <!-- ===== PÁGINA: INÍCIO ===== -->
+        <section id="page-home" class="page active">
+            <div class="hero">
+                <div class="hero-text">
+                    <div class="hero-badge"><i class="fas fa-bolt"></i> +500 sites entregues</div>
+                    <h1>Sites incríveis <br />a partir de <span>R$ 120</span></h1>
+                    <p>Do básico ao profissional, criamos a presença online que seu negócio merece. Design moderno, rápido e 100% responsivo.</p>
+                    <a class="btn-primary" data-page="planos"><i class="fas fa-arrow-right"></i> Ver planos</a>
+                    <div class="hero-stats">
+                        <div><span class="number">500+</span><span class="label">Clientes</span></div>
+                        <div><span class="number">98%</span><span class="label">Satisfação</span></div>
+                        <div><span class="number">4.9</span><span class="label">Avaliação</span></div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <i class="fas fa-laptop-code"></i>
+                    <div class="floating-badge badge-1"><i class="fas fa-check-circle"></i> Pronto em 24h</div>
+                    <div class="floating-badge badge-2"><i class="fas fa-crown"></i> Profissional</div>
+                </div>
+            </div>
+
+            <!-- Depoimentos -->
+            <h2 class="section-title">O que dizem <span>nossos clientes</span></h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Meu site ficou lindo e profissional. Superou minhas expectativas!"</p>
+                    <div class="author"><i class="fas fa-user-circle"></i> Ana M. - Loja de Roupas</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Em menos de 2 dias meu site estava no ar. Atendimento excelente!"</p>
+                    <div class="author"><i class="fas fa-user-circle"></i> Carlos S. - Consultoria</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                    <p>"Recomendo a CriaSite para todos que precisam de um site bonito e funcional."</p>
+                    <div class="author"><i class="fas fa-user-circle"></i> Juliana R. - Fotógrafa</div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="cta-banner">
+                <h2>Pronto para <span>impulsionar</span> seu negócio?</h2>
+                <p>Entre em contato agora e ganhe 10% de desconto na primeira criação.</p>
+                <a class="btn-primary" data-page="contato"><i class="fab fa-whatsapp"></i> Falar com especialista</a>
+            </div>
+        </section>
+
+        <!-- ===== PÁGINA: PLANOS ===== -->
+        <section id="page-planos" class="page">
+            <h2 class="section-title">Escolha seu <span>plano</span></h2>
+            <p class="section-subtitle">Todos incluem design responsivo, hospedagem grátis por 1 mês e suporte.</p>
+
+            <div class="plans-grid">
+                <!-- Básico -->
+                <div class="plan-card">
+                    <div class="plan-name"><i class="fas fa-cube"></i> Básico</div>
+                    <div class="plan-price">R$ 120 <small>/ único</small></div>
+                    <div class="plan-desc">Ideal para quem está começando.</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> 1 página</li>
+                        <li><i class="fas fa-check"></i> Design responsivo</li>
+                        <li><i class="fas fa-check"></i> Formulário de contato</li>
+                        <li><i class="fas fa-check"></i> Hospedagem 1 mês grátis</li>
+                        <li><i class="fas fa-check"></i> Suporte por e-mail</li>
+                    </ul>
+                    <button class="plan-btn" onclick="alert('Plano Básico selecionado! Entre em contato para iniciar.')">Quero esse</button>
+                </div>
+
+                <!-- Intermediário -->
+                <div class="plan-card popular">
+                    <div class="plan-name"><i class="fas fa-star"></i> Intermediário</div>
+                    <div class="plan-price">R$ 280 <small>/ único</small></div>
+                    <div class="plan-desc">Perfeito para pequenas empresas.</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Até 5 páginas</li>
+                        <li><i class="fas fa-check"></i> Design + animações</li>
+                        <li><i class="fas fa-check"></i> Formulário + mapa</li>
+                        <li><i class="fas fa-check"></i> Integração com redes sociais</li>
+                        <li><i class="fas fa-check"></i> Hospedagem 3 meses grátis</li>
+                        <li><i class="fas fa-check"></i> Suporte prioritário</li>
+                    </ul>
+                    <button class="plan-btn" onclick="alert('Plano Intermediário selecionado! Vamos criar algo incrível.')">Quero esse</button>
+                </div>
+
+                <!-- Profissional -->
+                <div class="plan-card">
+                    <div class="plan-name"><i class="fas fa-crown"></i> Profissional</div>
+                    <div class="plan-price">R$ 550 <small>/ único</small></div>
+                    <div class="plan-desc">Solução completa para negócios.</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Até 15 páginas</li>
+                        <li><i class="fas fa-check"></i> Design exclusivo + identidade</li>
+                        <li><i class="fas fa-check"></i> Loja virtual (20 produtos)</li>
+                        <li><i class="fas fa-check"></i> Otimização SEO</li>
+                        <li><i class="fas fa-check"></i> Hospedagem 6 meses grátis</li>
+                        <li><i class="fas fa-check"></i> Suporte 24/7</li>
+                    </ul>
+                    <button class="plan-btn" onclick="alert('Plano Profissional selecionado! Vamos levar seu negócio ao próximo nível.')">Quero esse</button>
+                </div>
+            </div>
+
+            <!-- Tabela comparativa extra -->
+            <div style="margin-top: 50px; text-align: center; background: rgba(255,255,255,0.03); border-radius: 32px; padding: 30px; border: 1px solid rgba(255,255,255,0.05);">
+                <h3 style="margin-bottom: 16px;">Compare os planos</h3>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; font-size: 14px; color: #b0b8d1; max-width: 700px; margin: 0 auto;">
+                    <div><strong>Funcionalidade</strong></div>
+                    <div><strong>Básico</strong></div>
+                    <div><strong>Intermediário</strong></div>
+                    <div><strong>Profissional</strong></div>
+                    <div>Páginas</div><div>1</div><div>5</div><div>15</div>
+                    <div>Design exclusivo</div><div><i class="fas fa-times" style="color:#ff6b6b;"></i></div><div><i class="fas fa-check" style="color:#8b5cf6;"></i></div><div><i class="fas fa-check" style="color:#8b5cf6;"></i></div>
+                    <div>Loja virtual</div><div><i class="fas fa-times" style="color:#ff6b6b;"></i></div><div><i class="fas fa-times" style="color:#ff6b6b;"></i></div><div><i class="fas fa-check" style="color:#8b5cf6;"></i></div>
+                    <div>Suporte 24/7</div><div><i class="fas fa-times" style="color:#ff6b6b;"></i></div><div><i class="fas fa-times" style="color:#ff6b6b;"></i></div><div><i class="fas fa-check" style="color:#8b5cf6;"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PÁGINA: PORTFÓLIO ===== -->
+        <section id="page-portfolio" class="page">
+            <h2 class="section-title">Nossos <span>trabalhos</span></h2>
+            <p class="section-subtitle">Veja alguns exemplos de sites que criamos para nossos clientes.</p>
+
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="thumb" style="background: linear-gradient(135deg, #1a1033, #2a1a40);"><i class="fas fa-store"></i></div>
+                    <div class="info">
+                        <h4>Loja Bella Moda</h4>
+                        <p>E-commerce de roupas femininas</p>
+                        <span class="tag">Profissional</span>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="thumb" style="background: linear-gradient(135deg, #1a1033, #2a1a40);"><i class="fas fa-utensils"></i></div>
+                    <div class="info">
+                        <h4>Sabor & Arte</h4>
+                        <p>Site para restaurante gourmet</p>
+                        <span class="tag">Intermediário</span>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="thumb" style="background: linear-gradient(135deg, #1a1033, #2a1a40);"><i class="fas fa-briefcase"></i></div>
+                    <div class="info">
+                        <h4>Consultoria Fênix</h4>
+                        <p>Landing page para consultoria</p>
+                        <span class="tag">Básico</span>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="thumb" style="background: linear-gradient(135deg, #1a1033, #2a1a40);"><i class="fas fa-camera"></i></div>
+                    <div class="info">
+                        <h4>FotoClick</h4>
+                        <p>Portfólio para fotógrafo</p>
+                        <span class="tag">Intermediário</span>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="thumb" style="background: linear-gradient(135deg, #1a1033, #2a1a40);"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="info">
+                        <h4>Escola Futuro</h4>
+                        <p>Site institucional para escola</p>
+                        <span class="tag">Profissional</span>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="thumb" style="background: linear-gradient(135deg, #1a1033, #2a1a40);"><i class="fas fa-hand-holding-heart"></i></div>
+                    <div class="info">
+                        <h4>ONG Esperança</h4>
+                        <p>Site para organização social</p>
+                        <span class="tag">Básico</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a class="btn-primary" data-page="contato"><i class="fas fa-plus-circle"></i> Quero um site como esses</a>
+            </div>
+        </section>
+
+        <!-- ===== PÁGINA: SOBRE ===== -->
+        <section id="page-sobre" class="page">
+            <h2 class="section-title">Quem <span>somos</span></h2>
+            <p class="section-subtitle">Conheça a história e os valores que movem a CriaSite.</p>
+
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+                        A <strong>CriaSite</strong> nasceu em 2020 com a missão de democratizar o acesso a sites profissionais.
+                        Acreditamos que toda empresa, independente do tamanho, merece ter uma presença online de qualidade.
+                    </p>
+                    <p>
+                        Nossa equipe é formada por designers criativos, desenvolvedores experientes e especialistas em marketing digital.
+                        Trabalhamos com paixão para transformar ideias em sites que geram resultados.
+                    </p>
+                    <div class="about-values">
+                        <div class="value"><i class="fas fa-heart"></i><h5>Paixão pelo design</h5></div>
+                        <div class="value"><i class="fas fa-lightbulb"></i><h5>Inovação constante</h5></div>
+                        <div class="value"><i class="fas fa-handshake"></i><h5>Compromisso com o cliente</h5></div>
+                        <div class="value"><i class="fas fa-rocket"></i><h5>Entrega rápida</h5></div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+
+            <div style="margin-top: 50px; text-align: center; background: rgba(255,255,255,0.03); border-radius: 32px; padding: 30px; border: 1px solid rgba(255,255,255,0.05);">
+                <h3 style="margin-bottom: 8px;">Números que inspiram</h3>
+                <div style="display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; margin-top: 16px;">
+                    <div><span style="font-size: 36px; font-weight: 800; color: #c084fc;">500+</span><br><span style="color: #8892b0;">Sites entregues</span></div>
+                    <div><span style="font-size: 36px; font-weight: 800; color: #c084fc;">98%</span><br><span style="color: #8892b0;">Clientes satisfeitos</span></div>
+                    <div><span style="font-size: 36px; font-weight: 800; color: #c084fc;">4.9</span><br><span style="color: #8892b0;">Avaliação média</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PÁGINA: CONTATO ===== -->
+        <section id="page-contato" class="page">
+            <h2 class="section-title">Fale <span>conosco</span></h2>
+            <p class="section-subtitle">Estamos prontos para tirar suas dúvidas e começar seu projeto.</p>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div><h4>Telefone</h4><p>(17) 99130-4112</p></div>
+                    </div>
+                    <div class="item">
+                        <i class="fas fa-envelope"></i>
+                        <div><h4>E-mail</h4><p>gessp2@gmail.com</p></div>
+                    </div>
+                    <div class="item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div><h4>WhatsApp</h4><p>(17) 99130-4112</p></div>
+                    </div>
+                    <div class="item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div><h4>Endereço</h4><p>São José do Rio Preto - SP</p></div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.04); border-radius: 16px; padding: 20px; border: 1px solid rgba(255,255,255,0.05); margin-top: 10px;">
+                        <p style="color: #8892b0; font-size: 14px;"><i class="fas fa-clock" style="color:#8b5cf6;"></i> Atendimento: Segunda a Sexta, 9h às 18h</p>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h4 style="margin-bottom: 20px;">Envie uma mensagem</h4>
+                    <form id="contactForm" onsubmit="event.preventDefault(); alert('Mensagem enviada! Entraremos em contato em breve.'); this.reset();">
+                        <label>Nome completo</label>
+                        <input type="text" placeholder="Seu nome" required />
+                        <label>E-mail</label>
+                        <input type="email" placeholder="seu@email.com" required />
+                        <label>Telefone</label>
+                        <input type="text" placeholder="(17) 99130-4112" />
+                        <label>Mensagem</label>
+                        <textarea placeholder="Conte-nos sobre seu projeto..."></textarea>
+                        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;"><i class="fas fa-paper-plane"></i> Enviar mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="footer">
+            <div>&copy; 2026 CriaSite - Todos os direitos reservados.</div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div>
+                <a href="#">Política de privacidade</a> • <a href="#">Termos de uso</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===== SCRIPT DE NAVEGAÇÃO SPA ===== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-links a[data-page]');
+            const pages = {
+                home: document.getElementById('page-home'),
+                planos: document.getElementById('page-planos'),
+                portfolio: document.getElementById('page-portfolio'),
+                sobre: document.getElementById('page-sobre'),
+                contato: document.getElementById('page-contato')
+            };
+
+            function showPage(pageId) {
+                Object.keys(pages).forEach(key => {
+                    pages[key].classList.remove('active');
+                });
+                if (pages[pageId]) {
+                    pages[pageId].classList.add('active');
+                }
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.dataset.page === pageId) {
+                        link.classList.add('active');
+                    }
+                });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showPage(this.dataset.page);
+                });
+            });
+
+            document.querySelectorAll('[data-page]').forEach(el => {
+                if (!el.classList.contains('nav-links') && !el.closest('.nav-links')) {
+                    el.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        showPage(this.dataset.page);
+                    });
+                }
+            });
+
+            showPage('home');
+        });
+    </script>
+</body>
+</html>
